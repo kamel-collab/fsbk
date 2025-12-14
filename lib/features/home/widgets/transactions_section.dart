@@ -43,7 +43,7 @@ class TransactionsSection extends StatelessWidget {
       groups.putIfAbsent(t.group, () => []);
       groups[t.group]!.add(t);
     }
-
+    print(groups);
     return ListView(
       shrinkWrap: true,
 
