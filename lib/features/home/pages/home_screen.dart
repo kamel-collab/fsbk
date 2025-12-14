@@ -8,6 +8,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: const Text("Bank App")),
+
       // La colonne organise l'écran en 2 grandes zones :
       // 1️⃣ HeaderSection (taille fixe)
       // 2️⃣ TransactionsSection (qui doit prendre tout l’espace restant)
