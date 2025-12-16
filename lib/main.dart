@@ -3,13 +3,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'providers/counter_provider.dart';
-import 'screens/counter_screen.dart';
+import 'providers/theme_provider.dart';
+import 'utils/app_themes.dart';
+
+// screens
+import 'features/auth/pages/login_screen.dart';
+import 'features/home/pages/home_screen.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => CounterProvider(),
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => ThemeProvider())],
       child: const MyApp(),
     ),
   );
@@ -20,10 +24,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = context.watch<ThemeProvider>();
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "Provider Counter Example",
-      home: const CounterScreen(),
+      title: "Bank App",
+
+      theme: AppThemes.lightTheme,
+      darkTheme: AppThemes.darkTheme,
+
+      themeMode: themeProvider.themeMode,
+
+      initialRoute: LoginScreen.routeName,
+      routes: {
+        LoginScreen.routeName: (context) => const LoginScreen(),
+        HomeScreen.routeName: (context) => const HomeScreen(),
+      },
     );
   }
 }
