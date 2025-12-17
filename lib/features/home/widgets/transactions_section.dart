@@ -13,6 +13,22 @@ class TransactionsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<TransactionsBloc, TransactionsState>(
       builder: (context, state) {
+        if (state.isLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (state.error != null && state.all.isEmpty) {
+          return const Center(
+            child: Text(
+              "Erreur de chargement des transactions",
+              style: TextStyle(color: Colors.red),
+            ),
+          );
+        }
+
+        if (state.all.isEmpty) {
+          return const Center(child: Text("Aucune transaction"));
+        }
         return ListView(
           padding: const EdgeInsets.all(16),
           physics: const BouncingScrollPhysics(),
