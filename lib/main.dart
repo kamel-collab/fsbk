@@ -1,6 +1,8 @@
 // lib/main.dart
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fsbk/blocs/header/header_bloc.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/theme_provider.dart';
@@ -26,20 +28,26 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
 
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: "Bank App",
+    return MultiBlocProvider(
+      providers: [
+        // 🔁 Fournir le HeaderBloc globalement à toute l'application
+        BlocProvider<HeaderBloc>(create: (_) => HeaderBloc()),
+        // 📍 Tu pourras ajouter d'autres blocs ici plus tard si besoin
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: "Bank App",
 
-      theme: AppThemes.lightTheme,
-      darkTheme: AppThemes.darkTheme,
+        theme: AppThemes.lightTheme,
+        darkTheme: AppThemes.darkTheme,
+        themeMode: themeProvider.themeMode,
 
-      themeMode: themeProvider.themeMode,
-
-      initialRoute: LoginScreen.routeName,
-      routes: {
-        LoginScreen.routeName: (context) => const LoginScreen(),
-        HomeScreen.routeName: (context) => const HomeScreen(),
-      },
+        initialRoute: LoginScreen.routeName,
+        routes: {
+          LoginScreen.routeName: (context) => const LoginScreen(),
+          HomeScreen.routeName: (context) => const HomeScreen(),
+        },
+      ),
     );
   }
 }
