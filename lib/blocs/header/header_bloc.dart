@@ -1,6 +1,8 @@
+// lib/blocs/header/header_bloc.dart
+
 import 'package:bloc/bloc.dart';
-import 'package:fsbk/blocs/header/header_event.dart';
-import 'package:fsbk/blocs/header/header_state.dart';
+import 'header_event.dart';
+import 'header_state.dart';
 import 'package:fsbk/features/home/models/account.dart';
 
 class HeaderBloc extends Bloc<HeaderEvent, HeaderState> {
@@ -24,10 +26,10 @@ class HeaderBloc extends Bloc<HeaderEvent, HeaderState> {
           ],
         ),
       ) {
+    // Quand l’indice change
     on<HeaderCurrentPageChanged>((event, emit) {
       emit(state.copyWith(currentPage: event.newIndex));
     });
-
     // Quand on alterne la visibilité
     on<HeaderToggleHidden>((event, emit) {
       emit(state.copyWith(isHidden: !state.isHidden));

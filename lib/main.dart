@@ -1,8 +1,8 @@
 // lib/main.dart
 
+import 'package:fsbk/blocs/transactions/transactions_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fsbk/blocs/header/header_bloc.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/theme_provider.dart';
@@ -12,10 +12,17 @@ import 'utils/app_themes.dart';
 import 'features/auth/pages/login_screen.dart';
 import 'features/home/pages/home_screen.dart';
 
+// blocs
+import 'package:fsbk/blocs/header/header_bloc.dart';
+
 void main() {
   runApp(
     MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => ThemeProvider())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        BlocProvider<TransactionsBloc>(create: (_) => TransactionsBloc()),
+      ],
+
       child: const MyApp(),
     ),
   );

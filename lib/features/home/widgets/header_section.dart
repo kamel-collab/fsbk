@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fsbk/blocs/header/header_bloc.dart';
-import 'package:fsbk/blocs/header/header_event.dart';
-import 'package:fsbk/blocs/header/header_state.dart';
+
 import '../../../core/widgets/circle_icon_button.dart';
 import '../../../core/widgets/dot.dart';
 import '../../../core/widgets/graph_widget.dart';
+
+import 'package:fsbk/blocs/header/header_bloc.dart';
+import 'package:fsbk/blocs/header/header_event.dart';
+import 'package:fsbk/blocs/header/header_state.dart';
 
 class HeaderSection extends StatefulWidget {
   const HeaderSection({super.key});
@@ -16,12 +18,10 @@ class HeaderSection extends StatefulWidget {
 
 class _HeaderSectionState extends State<HeaderSection> {
   late final PageController _controller;
-  int u = 1;
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
     _controller = PageController();
   }
 
@@ -33,7 +33,6 @@ class _HeaderSectionState extends State<HeaderSection> {
 
   @override
   Widget build(BuildContext context) {
-    print("out side init state");
     return BlocBuilder<HeaderBloc, HeaderState>(
       builder: (context, state) {
         final bloc = context.read<HeaderBloc>();
@@ -66,19 +65,21 @@ class _HeaderSectionState extends State<HeaderSection> {
     );
   }
 
+  // ───────────────── TOP BAR ─────────────────
   Widget _topBar(HeaderState state, HeaderBloc bloc) {
     final acc = state.accounts[state.currentPage];
+
     return Row(
       children: [
         CircleIconButton(icon: Icons.menu, onTap: () {}),
+
         const SizedBox(width: 8),
 
         CircleIconButton(
           icon: state.isHidden ? Icons.visibility_off : Icons.visibility,
-          onTap: () {
-            bloc.add(HeaderToggleHidden());
-          },
+          onTap: () => bloc.add(HeaderToggleHidden()),
         ),
+
         const SizedBox(width: 8),
 
         Expanded(
@@ -120,10 +121,12 @@ class _HeaderSectionState extends State<HeaderSection> {
     );
   }
 
+  // ───────────────── PAGE VIEW ─────────────────
   Widget _accountsPageView(HeaderState state, HeaderBloc bloc) {
     return Stack(
       alignment: Alignment.center,
       children: [
+        // Graph background
         Positioned(
           bottom: 0,
           left: 0,
@@ -134,6 +137,7 @@ class _HeaderSectionState extends State<HeaderSection> {
           ),
         ),
 
+        // PageView
         SizedBox(
           height: 160,
           child: PageView.builder(
@@ -142,6 +146,7 @@ class _HeaderSectionState extends State<HeaderSection> {
             onPageChanged: (i) => bloc.add(HeaderCurrentPageChanged(i)),
             itemBuilder: (context, index) {
               final acc = state.accounts[index];
+
               return Column(
                 children: [
                   Row(
@@ -163,6 +168,7 @@ class _HeaderSectionState extends State<HeaderSection> {
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 4),
                   Text(
                     'Solde Disponible',
@@ -171,7 +177,9 @@ class _HeaderSectionState extends State<HeaderSection> {
                       fontSize: 13,
                     ),
                   ),
+
                   const SizedBox(height: 12),
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -192,6 +200,7 @@ class _HeaderSectionState extends State<HeaderSection> {
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 4),
                   const Text(
                     'Solde veille',
@@ -203,6 +212,7 @@ class _HeaderSectionState extends State<HeaderSection> {
           ),
         ),
 
+        // Arrow left
         if (state.currentPage > 0)
           Positioned(
             left: 8,
@@ -211,10 +221,11 @@ class _HeaderSectionState extends State<HeaderSection> {
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeOut,
               ),
-              child: _arrow(),
+              child: _arrow(isLeft: true),
             ),
           ),
 
+        // Arrow right
         if (state.currentPage < state.accounts.length - 1)
           Positioned(
             right: 8,
@@ -230,7 +241,8 @@ class _HeaderSectionState extends State<HeaderSection> {
     );
   }
 
-  Widget _arrow({bool isLeft = true}) {
+  // ───────────────── ARROW ─────────────────
+  Widget _arrow({required bool isLeft}) {
     return Container(
       width: 40,
       height: 40,
@@ -246,7 +258,8 @@ class _HeaderSectionState extends State<HeaderSection> {
     );
   }
 
-  Widget _dotsIndicator(state) {
+  // ───────────────── DOTS ─────────────────
+  Widget _dotsIndicator(HeaderState state) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(

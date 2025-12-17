@@ -1,14 +1,18 @@
+// lib/blocs/header/header_state.dart
+
 import 'package:fsbk/features/home/models/account.dart';
 
 class HeaderState {
   final int currentPage;
   final bool isHidden;
   final List<Account> accounts;
+
   const HeaderState({
     required this.currentPage,
     required this.isHidden,
     required this.accounts,
   });
+
   HeaderState copyWith({
     int? currentPage,
     bool? isHidden,
