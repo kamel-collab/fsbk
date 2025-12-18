@@ -39,7 +39,6 @@ class AuthRepository {
     try {
       // 2️⃣ Vérifier si le token est encore valide
       await api.get('/api/accounts');
-
       // ✅ Token valide
       return true;
     } catch (e) {
